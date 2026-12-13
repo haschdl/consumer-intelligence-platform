@@ -1,0 +1,32 @@
+bundle:
+  name: consumer-intelligence-platform
+  databricks_cli_version: '>= 0.258.0'
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Existing Unity Catalog catalog for personal data
+    default: workspace
+  bronze_schema:
+    description: Restricted schema for raw MCP observations
+    default: consumer_bronze
+  mathem_mcp_service:
+    description: Existing Unity Catalog MCP Service (three-part name)
+    default: workspace.default.mathem
+  account_key:
+    description: Stable opaque identifier for the Mathem account
+    default: personal
+  schedule_status:
+    description: Enable only after verifying unattended authentication
+    default: PAUSED
+
+targets:
+  dev:
+    default: true
+    mode: development
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}

@@ -1,0 +1,10 @@
+.databricks/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.key
+data/
+exports/
